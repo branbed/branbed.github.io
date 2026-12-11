@@ -1,0 +1,648 @@
+
+/* ========================================
+   BranBed — Global Settings
+   ======================================== */
+
+:root {
+    --background: #FDF6F0;
+    --foreground: #535D47;
+
+    --font-serif:
+        Baskerville,
+        "Baskerville Old Face",
+        "Palatino Linotype",
+        Georgia,
+        "Yu Mincho",
+        serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+}
+
+body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-serif);
+}
+
+body {
+    overflow: auto;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+/* ========================================
+   Home — Landscape and Image Layers
+   ======================================== */
+
+.home-scene,
+.index-scene {
+    position: relative;
+
+    /* Minimum display width */
+    --min-width: 1000px;
+
+    /* Original image aspect ratio */
+    --image-ratio: calc(1670 / 941);
+
+    /* Responsive scaling with minimum size */
+    width: max(
+        var(--min-width),
+        min(
+            100%,
+            calc(100dvh * var(--image-ratio))
+        )
+    );
+
+    margin-inline: auto;
+    overflow: hidden;
+}
+
+.landscape-group {
+    position: relative;
+    width: 100%;
+}
+
+.landscape-base {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.scene-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.typography-layer {
+    z-index: 10;
+}
+
+
+/* ========================================
+   Navigation
+   ======================================== */
+
+.navigation {
+    position: absolute;
+    top: 5%;
+    right: 5%;
+    z-index: 20;
+
+    display: flex;
+    align-items: center;
+    gap: clamp(12px, 2vw, 32px);
+
+    font-size: clamp(14px, 1.15vw, 21px);
+}
+
+.navigation a {
+    padding-bottom: 4px;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s ease;
+}
+
+.navigation a:hover,
+.navigation a:focus-visible {
+    border-bottom-color: var(--foreground);
+}
+
+.navigation a.active {
+    border-bottom-color: var(--foreground);
+}
+
+/* ========================================
+   Home — Interactive Landscape
+   ======================================== */
+
+:root {
+    --ecosystem-scale: 1.04;
+    --motif-scale: 1.10;
+    --animation-duration: 0.4s;
+}
+
+/* Smooth transformation */
+
+.landscape-group,
+.landscape-group .scene-layer {
+    transition:
+        transform var(--animation-duration)
+        ease-in-out;
+
+    transform: scale(1);
+    transform-origin: center center;
+}
+
+/* Ecosystem */
+
+.landscape-group.is-highlighted {
+    transform: scale(var(--ecosystem-scale));
+}
+
+/* Individual motifs */
+
+.landscape-group .scene-layer.is-highlighted {
+    transform: scale(var(--motif-scale));
+}
+
+/* Navigation synchronization */
+
+.navigation a.is-highlighted {
+    border-bottom-color: var(--foreground);
+}
+
+/* Clickable landscape */
+
+.home-scene.is-interactive {
+    cursor: pointer;
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .landscape-group,
+    .landscape-group .scene-layer {
+        transition: none;
+    }
+}
+
+/* ========================================
+   Index Pages — Page Artwork
+   ======================================== */
+
+.page-artwork {
+    display: block;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+}
+
+
+/* ========================================
+   Index Pages — Publication Index
+   ======================================== */
+
+.publication-index {
+    position: absolute;
+
+    top: 56%;
+    bottom: 6%;
+    left: 5%;
+    width: 43%;
+
+    z-index: 10;
+
+    padding: 12px 16px;
+
+    background-color: rgba(249, 241, 235, 0.65);
+
+    border: 1px solid #CDD0C5;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    font-size: clamp(13px, 1vw, 18px);
+
+    scrollbar-width: thin;
+    scrollbar-color: #B8BFAE transparent;
+}
+
+
+/* ========================================
+   Publication Rows
+   ======================================== */
+
+.publication-row {
+    display: grid;
+
+    grid-template-columns:
+        7em
+        4em
+        minmax(0, 1fr);
+
+    gap: 12px;
+
+    align-items: baseline;
+
+    width: 100%;
+
+    padding: 12px 0;
+
+    border-bottom: 1px solid #DDD8CE;
+
+    cursor: pointer;
+}
+
+.publication-date,
+.publication-id {
+    font-size: 0.85em;
+    color: #818978;
+}
+
+.publication-title {
+    overflow-wrap: anywhere;
+}
+
+.publication-row:hover .publication-title {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* ========================================
+   Publication Preview
+   ======================================== */
+
+.publication-preview {
+    position: absolute;
+
+    top: 15%;
+    bottom: 6%;
+    left: 52%;
+    right: 5%;
+
+    z-index: 15;
+
+    padding: 28px;
+
+    background-color: rgba(253, 246, 240, 0.92);
+
+    border: 1px solid #CDD0C5;
+
+    overflow-y: auto;
+
+    scrollbar-width: thin;
+    scrollbar-color: #B8BFAE transparent;
+}
+
+.publication-preview[hidden] {
+    display: none;
+}
+
+.preview-close {
+    position: absolute;
+
+    top: 10px;
+    right: 14px;
+
+    padding: 0;
+
+    border: none;
+    background: none;
+
+    font-size: 24px;
+    color: var(--foreground);
+
+    cursor: pointer;
+}
+
+/* ========================================
+   Publication Index — Section Divider
+   ======================================== */
+
+.publication-section-start {
+    border-top: 1px solid #A9B09F;
+    margin-top: 12px;
+    padding-top: 18px;
+}
+
+.publication-row:last-child {
+    border-bottom: none;
+}
+
+/* ========================================
+   Publication Preview — Content
+   ======================================== */
+
+.preview-title {
+    margin: 12px 0 16px;
+    padding-right: 20px;
+
+    font-size: clamp(20px, 1.6vw, 30px);
+    font-weight: normal;
+    line-height: 1.6;
+}
+
+.preview-metadata {
+    margin-bottom: 24px;
+
+    font-size: 13px;
+    color: #818978;
+}
+
+.preview-frame {
+    display: block;
+
+    width: 100%;
+    height: 280px;
+
+    border: none;
+    margin-bottom: 24px;
+}
+
+.preview-read-more {
+    display: inline-block;
+
+    margin-top: 16px;
+    padding-bottom: 4px;
+
+    font-style: italic;
+    border-bottom: 1px solid #A9B09F;
+}
+
+.preview-read-more:hover {
+    border-bottom-color: var(--foreground);
+}
+
+
+/* Selected publication */
+
+.publication-row.is-selected .publication-title {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+
+/* Mobile preview */
+
+@media (max-width: 767px) {
+    .publication-preview {
+        display: none;
+    }
+}
+
+/* ========================================
+   BranBed — Mobile Layout
+   ======================================== */
+
+@media (max-width: 767px) {
+
+    html,
+    body {
+        overflow-x: hidden;
+    }
+
+    /* Remove desktop minimum width */
+
+    .home-scene,
+    .index-scene {
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+    }
+
+
+    /* ====================================
+       Mobile — Home
+       ==================================== */
+
+    .home-scene .typography-layer {
+        height: auto;
+    }
+
+    .home-scene .navigation {
+        position: relative;
+        top: auto;
+        right: auto;
+
+        justify-content: center;
+        flex-wrap: wrap;
+
+        padding: 24px 20px;
+        gap: 16px 22px;
+
+        font-size: 16px;
+    }
+
+    .landscape-group,
+    .landscape-group .scene-layer {
+        transform: none !important;
+    }
+
+
+    /* ====================================
+       Mobile — Index Pages
+       ==================================== */
+
+    .index-scene {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .index-scene .navigation {
+        position: relative;
+        top: auto;
+        right: auto;
+
+        order: -1;
+
+        justify-content: center;
+        flex-wrap: wrap;
+
+        padding: 20px 16px;
+        gap: 12px 18px;
+
+        font-size: 14px;
+    }
+
+    /* Display the title and motif */
+
+    .page-artwork {
+        width: 200%;
+        max-width: none;
+
+        height: 60vw;
+
+        object-fit: cover;
+        object-position: left top;
+    }
+
+
+    /* ====================================
+       Mobile — Publication Index
+       ==================================== */
+
+    .publication-index {
+        position: relative;
+
+        top: auto;
+        bottom: auto;
+        left: auto;
+
+        width: auto;
+
+        margin: 12px 16px 32px;
+        padding: 8px 16px;
+
+        overflow: visible;
+
+        font-size: 15px;
+    }
+
+    .publication-row {
+        grid-template-columns: auto 1fr;
+        gap: 6px 12px;
+
+        padding: 14px 0;
+    }
+
+    .publication-title {
+        grid-column: 1 / -1;
+        line-height: 1.6;
+    }
+
+    .publication-date,
+    .publication-id {
+        font-size: 12px;
+    }
+
+    .publication-preview {
+        display: none;
+    }
+
+}
+
+/* ========================================
+   BranBed — Unified Page Typography
+   ======================================== */
+
+.home-scene,
+.index-scene {
+    container-type: inline-size;
+}
+
+.page-visual {
+    position: relative;
+    width: 100%;
+}
+
+.page-heading {
+    position: absolute;
+
+    top: 7%;
+    left: 6.5%;
+
+    z-index: 5;
+
+    color: var(--foreground);
+    font-family: var(--font-serif);
+
+    pointer-events: none;
+}
+
+.page-heading h1 {
+    margin: 0;
+
+    font-size: 4.8cqw;
+    font-weight: normal;
+    line-height: 1.1;
+}
+
+.page-heading p {
+    margin: 0.9cqw 0 0;
+
+    font-size: 2.1cqw;
+    font-style: italic;
+    font-weight: normal;
+    line-height: 1.3;
+}
+
+
+/* Mobile typography */
+
+@media (max-width: 767px) {
+
+    .page-heading {
+        top: 8vw;
+        left: 13%;
+    }
+
+    .page-heading h1 {
+        font-size: 9.6cqw;
+    }
+
+    .page-heading p {
+        margin-top: 1.8cqw;
+        font-size: 4.2cqw;
+    }
+
+}
+
+/* ========================================
+   Home — Typography
+   ======================================== */
+
+.home-scene .page-heading {
+    z-index: 10;
+}
+
+@media (max-width: 767px) {
+
+    .home-scene .page-heading {
+        top: 4cqw;
+        left: 6.5%;
+    }
+
+    .home-scene .page-heading h1 {
+        font-size: 6.5cqw;
+    }
+
+    .home-scene .page-heading p {
+        font-size: 2.8cqw;
+        margin-top: 1cqw;
+    }
+
+}
+
+/* ========================================
+   BranBed — Copyright
+   ======================================== */
+
+.site-footer {
+    position: absolute;
+    right: 5%;
+    bottom: 1.5%;
+
+    z-index: 20;
+
+    color: var(--foreground);
+    font-family: var(--font-serif);
+    font-size: clamp(11px, 0.85cqw, 14px);
+
+    text-align: right;
+    opacity: 0.75;
+}
+
+
+/* Mobile */
+
+@media (max-width: 767px) {
+
+    .site-footer {
+        position: relative;
+
+        right: auto;
+        bottom: auto;
+
+        margin: 16px 16px 20px;
+
+        font-size: 11px;
+    }
+
+}
