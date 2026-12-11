@@ -707,38 +707,280 @@ function detectElement(event) {
 })();
 
 /* ========================================
-   BranBed — Publication Preview
+   BranBed — Continuous Publication Preview
    ======================================== */
 
 (() => {
     "use strict";
 
-    const list = document.getElementById(
-        "publication-list"
-    );
+    const list = document.getElementById("publication-list");
+    const preview = document.getElementById("publication-preview");
+    const content = document.getElementById("preview-content");
+    const closeButton = document.getElementById("preview-close");
 
-    const preview = document.getElementById(
-        "publication-preview"
-    );
+    if (!list || !preview || !content) return;
 
-    const content = document.getElementById(
-        "preview-content"
-    );
+    const mobile = window.matchMedia("(max-width: 767px)");
 
-    const closeButton = document.getElementById(
-        "preview-close"
-    );
+    const cards = new Map();
 
-    if (!list || !preview || !content || !closeButton) {
-        return;
+    // Remove the obsolete close button
+    closeButton?.remove();
+
+    /* ====================================
+       Note Embed URL
+       ==================================== */
+
+    function getNoteEmbedURL(url) {
+
+        const parsed = new URL(url);
+
+        if (parsed.hostname !== "note.com") return null;
+
+        const match = parsed.pathname.match(
+            /\/n\/(n[a-zA-Z0-9]+)\/?$/
+        );
+
+        if (!match) return null;
+
+        return "https://note.com/embed/notes/" + match[1];
     }
 
-    const mobile = window.matchMedia(
-        "(max-width: 767px)"
+    /* ====================================
+       Create Preview Card
+       ==================================== */
+
+    function createCard(row) {
+
+        const card = document.createElement("article");
+
+        card.className = "preview-card";
+
+        const title = document.createElement("h2");
+
+        title.className = "preview-title";
+        title.textContent =
+            row.querySelector(".publication-title").textContent;
+
+        const metadata = document.createElement("p");
+
+        metadata.className = "preview-metadata";
+
+        metadata.textContent =
+            row.querySelector(".publication-date").textContent
+            + "  |  "
+            + row.querySelector(".publication-id").textContent;
+
+        card.append(title, metadata);
+
+        const embedURL = getNoteEmbedURL(row.href);
+
+        // Note preview
+
+        if (embedURL) {
+
+            const frame = document.createElement("iframe");
+
+            frame.className = "preview-frame";
+            frame.src = embedURL;
+            frame.title = title.textContent;
+            frame.loading = "lazy";
+
+            card.appendChild(frame);
+
+        }
+
+        // Image and manga preview
+
+        else if (
+            /\.(png|jpe?g|webp|gif)$/i.test(
+                new URL(row.href).pathname
+            )
+        ) {
+
+            const image = document.createElement("img");
+
+            image.className = "preview-image";
+            image.src = row.href;
+            image.alt = title.textContent;
+            image.loading = "lazy";
+
+            card.appendChild(image);
+
+        }
+
+        // Read more
+
+        const link = document.createElement("a");
+
+        link.className = "preview-read-more";
+        link.href = row.href;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Read more ↗";
+
+        card.appendChild(link);
+
+        return card;
+    }
+
+    /* ====================================
+       Bottom Scroll Space
+       ==================================== */
+
+    function updateScrollSpace() {
+
+        const lastCard = content.lastElementChild;
+
+        if (!lastCard || preview.hidden) return;
+
+        const style = getComputedStyle(preview);
+
+        const availableHeight =
+            preview.clientHeight
+            - parseFloat(style.paddingTop)
+            - parseFloat(style.paddingBottom);
+
+        const space = Math.max(
+            0,
+            availableHeight - lastCard.offsetHeight
+        );
+
+        content.style.setProperty(
+            "--preview-tail",
+            `${space}px`
+        );
+    }
+
+    const resizeObserver = new ResizeObserver(
+        updateScrollSpace
     );
 
-    let selectedRow = null;
+    /* ====================================
+       Render All Previews
+       ==================================== */
 
+    function renderPreviews() {
+
+        resizeObserver.disconnect();
+
+        content.replaceChildren();
+        content.style.removeProperty("--preview-tail");
+
+        cards.clear();
+
+        const rows = list.querySelectorAll(
+            ".publication-row"
+        );
+
+        if (mobile.matches || rows.length === 0) {
+
+            preview.hidden = true;
+
+            return;
+
+        }
+
+        preview.hidden = false;
+
+        rows.forEach(row => {
+
+            const card = createCard(row);
+
+            content.appendChild(card);
+
+            cards.set(row, card);
+
+        });
+
+        preview.scrollTop = 0;
+
+        updateScrollSpace();
+
+        resizeObserver.observe(preview);
+
+        if (content.lastElementChild) {
+
+            resizeObserver.observe(
+                content.lastElementChild
+            );
+
+        }
+
+    }
+
+    /* ====================================
+       Index Navigation
+       ==================================== */
+
+    list.addEventListener("click", event => {
+
+        const row = event.target.closest(
+            ".publication-row"
+        );
+
+        if (!row || mobile.matches) return;
+
+        if (
+            event.ctrlKey ||
+            event.metaKey ||
+            event.shiftKey ||
+            event.altKey
+        ) return;
+
+        const card = cards.get(row);
+
+        if (!card) return;
+
+        event.preventDefault();
+
+        const paddingTop = parseFloat(
+            getComputedStyle(preview).paddingTop
+        );
+
+        const position =
+            preview.scrollTop
+            + card.getBoundingClientRect().top
+            - preview.getBoundingClientRect().top
+            - preview.clientTop
+            - paddingTop;
+
+        preview.scrollTo({
+            top: position,
+            behavior: window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            ).matches ? "auto" : "smooth"
+        });
+
+        list.querySelectorAll(".publication-row")
+            .forEach(item => {
+                item.classList.remove("is-selected");
+            });
+
+        row.classList.add("is-selected");
+
+    });
+
+    /* ====================================
+       Observe Publication Index
+       ==================================== */
+
+    const observer = new MutationObserver(
+        renderPreviews
+    );
+
+    observer.observe(list, {
+        childList: true
+    });
+
+    mobile.addEventListener(
+        "change",
+        renderPreviews
+    );
+
+    renderPreviews();
+
+})();
 
     /* ====================================
        Generate note embed URL
