@@ -771,9 +771,11 @@ function detectElement(event) {
             + "  |  "
             + row.querySelector(".publication-id").textContent;
 
-        card.append(title, metadata);
-
         const embedURL = getNoteEmbedURL(row.href);
+
+        if (!embedURL) {
+            card.append(title, metadata);
+        }
 
         // Note preview
 

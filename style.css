@@ -678,9 +678,9 @@ a {
 .preview-frame {
     display: block;
     width: 100%;
-    height: 280px;
+    height: 205px;
     border: none;
-    margin-bottom: 12px;
+    margin-bottom: 4px;
 }
 
 .preview-image {
@@ -693,7 +693,7 @@ a {
 .preview-read-more {
     display: block;
     width: fit-content;
-    margin: 12px 0 0;
+    margin: 4px 0 0;
     padding-bottom: 4px;
     text-align: left;
 }
