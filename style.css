@@ -133,7 +133,7 @@ a {
    ======================================== */
 
 :root {
-    --ecosystem-scale: 1.04;
+    --landscape-scale: 1.04;
     --motif-scale: 1.10;
     --animation-duration: 0.4s;
 }
@@ -150,10 +150,10 @@ a {
     transform-origin: center center;
 }
 
-/* Ecosystem */
+/* Landscape */
 
 .landscape-group.is-highlighted {
-    transform: scale(var(--ecosystem-scale));
+    transform: scale(var(--landscape-scale));
 }
 
 /* Individual motifs */

@@ -24,10 +24,10 @@
        ==================================== */
 
     const elements = {
-        ecosystem: {
+        landscape: {
             image: scene.querySelector(".landscape-base"),
             target: landscapeGroup,
-            url: "ecosystem.html"
+            url: "landscape.html"
         },
 
         flow: {
@@ -61,7 +61,7 @@
         "grove",
         "flow",
         "strata",
-        "ecosystem"
+        "landscape"
     ];
 
     let activeElement = null;
@@ -167,7 +167,7 @@
         let maxY = -1;
 
         const hasOpaqueBackground =
-            name === "ecosystem" &&
+            name === "landscape" &&
             pixels[3] >= ALPHA_THRESHOLD;
 
         const background = [
@@ -250,7 +250,7 @@ function detectElement(event) {
     ).matches;
 
     const rect = isMobile
-        ? elements.ecosystem.image.getBoundingClientRect()
+        ? elements.landscape.image.getBoundingClientRect()
         : scene.getBoundingClientRect();
 
         const x = event.clientX - rect.left;
