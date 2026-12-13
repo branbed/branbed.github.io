@@ -715,3 +715,93 @@ a {
     }
 
 }
+
+/* ========================================
+   BranBed — Profile and History
+   ======================================== */
+
+.profile-panel {
+    position: absolute;
+
+    top: 15%;
+    bottom: 6%;
+    left: 52%;
+    right: 5%;
+
+    z-index: 15;
+
+    padding: 28px;
+
+    background-color: rgba(253, 246, 240, 0.92);
+    border: 1px solid #CDD0C5;
+
+    overflow-y: auto;
+
+    scrollbar-width: thin;
+    scrollbar-color: #B8BFAE transparent;
+
+    font-family: var(--font-serif);
+    font-size: clamp(14px, 1.05cqw, 18px);
+    line-height: 1.9;
+}
+
+.profile-panel h2 {
+    margin: 0 0 8px;
+
+    font-size: clamp(20px, 1.6cqw, 30px);
+    font-weight: normal;
+}
+
+.profile-panel .author-name {
+    margin: 0 0 24px;
+    font-style: italic;
+}
+
+.profile-panel .history-heading {
+    margin-top: 40px;
+    padding-top: 24px;
+
+    border-top: 1px solid #CDD0C5;
+}
+
+.history-row {
+    display: grid;
+
+    grid-template-columns: 7em minmax(0, 1fr);
+    gap: 12px;
+
+    padding: 12px 0;
+}
+
+.history-row time {
+    color: #818978;
+}
+
+
+/* ========================================
+   Mobile — Profile and History
+   ======================================== */
+
+@media (max-width: 767px) {
+
+    .profile-panel {
+        position: relative;
+
+        top: auto;
+        bottom: auto;
+        left: auto;
+        right: auto;
+
+        margin: 12px 16px 32px;
+        padding: 24px;
+
+        overflow: visible;
+
+        font-size: 15px;
+    }
+
+    .profile-panel h2 {
+        font-size: 22px;
+    }
+
+}

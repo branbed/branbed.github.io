@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
 
 <head>
     <meta charset="UTF-8">
@@ -10,7 +10,7 @@
     <meta name="description"
           content="Cabin — Where we dwell">
 
-    <title>Cabin — BranBed</title>
+    <title>自己紹介 | BranBed</title>
 
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="favicon.ico" sizes="any">
@@ -30,59 +30,43 @@
                 alt="">
 
             <header class="page-heading">
-                <h1>Cabin</h1>
-                <p>Where we dwell</p>
+                <h1>自己紹介</h1>
             </header>
         </div>
 
         <!-- Navigation -->
 
-        <nav class="navigation"
-             aria-label="Main navigation">
+        <nav class="navigation" aria-label="Main navigation">
 
             <a href="index.html">BranBed</a>
-
-            <a href="landscape.html">Landscape</a>
-            <a href="flow.html">Flow</a>
-            <a href="strata.html">Strata</a>
-            <a href="grove.html">Grove</a>
-
-            <a href="cabin.html"
-               class="active"
-               aria-current="page">Cabin</a>
+            <a href="flow.html">エッセイ</a>
+            <a href="strata.html">ガイド</a>
+            <a href="grove.html">創作</a>
+            <a href="cabin.html" class="active" aria-current="page">自己紹介</a>
 
         </nav>
 
-        <!-- Publication index -->
+        <section class="profile-panel">
 
-        <section class="publication-index"
-                 aria-label="Publication index">
+            <h2>霧原 透</h2>
 
-            <div id="publication-list"></div>
+            <p class="author-name">Toru Kirihara</p>
+
+            <p>
+                製造業におけるプロジェクトマネジメントに携わり、
+                ニュージーランド、アメリカでの生活と勤務を経験。
+                日々の暮らしの中で見つけたことを文章に綴っています。
+            </p>
+
+            <h2 class="history-heading">沿革</h2>
+
+            <div class="history-row">
+                <time datetime="2026-12-10">2026.12.10</time>
+                <span>branbed.com開設</span>
+            </div>
 
         </section>
-
-        <!-- Publication preview -->
-
-        <aside
-            id="publication-preview"
-            class="publication-preview"
-            aria-label="Publication preview"
-            hidden>
-
-            <button
-                id="preview-close"
-                class="preview-close"
-                aria-label="Close preview">
-
-                &times;
-
-            </button>
-
-            <div id="preview-content"></div>
-
-        </aside>
-
+     
         <footer class="site-footer">
             &copy; 2026 BranBed — Toru Kirihara
         </footer>

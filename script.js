@@ -19,6 +19,8 @@
     const ALPHA_THRESHOLD = 48;
     const BACKGROUND_THRESHOLD = 18;
 
+    const LANDSCAPE_ENABLED = false;
+
     /* ====================================
        Landscape elements
        ==================================== */
@@ -97,7 +99,9 @@
         }
 
         scene.classList.toggle(
-            "is-interactive", name !== null
+            "is-interactive",
+            name !== null &&
+            (name !== "landscape" || LANDSCAPE_ENABLED)
         );
     }
 
@@ -339,6 +343,10 @@ function detectElement(event) {
 
         const name = detectElement(event);
 
+        if (name === "landscape" && !LANDSCAPE_ENABLED) {
+            return;
+        }
+
         if (name) {
             window.location.href = elements[name].url;
         }
@@ -394,7 +402,7 @@ function detectElement(event) {
 
     const area = document.body.dataset.area;
 
-    if (!list || !area) return;
+    if (!list || !area || area === "A") return;
 
 
     /* ====================================
@@ -471,25 +479,25 @@ function detectElement(event) {
 
     function classify(id) {
 
-        // Drafts are excluded.
+        const match = id.match(
+            /^([NTPEGSM])\d{3}$/
+        );
 
-        if (id.startsWith("D")) {
-            return null;
-        }
+        if (!match) return null;
 
-        // Thought, Novel, Picture Book, Comic
+        const type = match[1];
 
-        if (/^[TNPC]\d{3}(_\d{3})?$/.test(id)) {
-            return "C";
-        }
+        const classification = {
+            N: "A",
+            T: "A",
+            P: "A",
+            E: "R",
+            G: "E",
+            S: "C",
+            M: "C"
+        };
 
-    // Essay, Guide, Short Story, Manga
-
-    const match = id.match(
-        /^[EGSM]([ARECH])\d{3}(_\d{3})?$/
-    );
-
-        return match ? match[1] : null;
+        return classification[type] || null;
     }
 
 
@@ -498,13 +506,11 @@ function detectElement(event) {
        ==================================== */
 
     function getWorkID(id) {
-        return id.split("_")[0];
+        return id;
     }
 
     function isBook(publication) {
-        return /^[TNPC]\d{3}$/.test(
-            publication.workID
-        );
+        return false;
     }
 
 
@@ -668,8 +674,7 @@ function detectElement(event) {
                     )
                 );
 
-            const latest =
-                selectLatest(publications);
+            const latest = publications;
 
             latest.sort((a, b) => {
 
