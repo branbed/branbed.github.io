@@ -20,6 +20,7 @@
     const BACKGROUND_THRESHOLD = 18;
 
     const LANDSCAPE_ENABLED = false;
+    const GROVE_ENABLED = false;    
 
     /* ====================================
        Landscape elements
@@ -29,31 +30,31 @@
         landscape: {
             image: scene.querySelector(".landscape-base"),
             target: landscapeGroup,
-            url: "landscape.html"
+            url: "books.html"
         },
 
         flow: {
             image: scene.querySelector(".flow-layer"),
             target: scene.querySelector(".flow-layer"),
-            url: "flow.html"
+            url: "journal.html"
         },
 
         strata: {
             image: scene.querySelector(".strata-layer"),
             target: scene.querySelector(".strata-layer"),
-            url: "strata.html"
+            url: "history.html"
         },
 
         grove: {
             image: scene.querySelector(".grove-layer"),
             target: scene.querySelector(".grove-layer"),
-            url: "grove.html"
+            url: "tools.html"
         },
 
         cabin: {
             image: scene.querySelector(".cabin-layer"),
             target: scene.querySelector(".cabin-layer"),
-            url: "cabin.html"
+            url: "about.html"
         }
     };
 
@@ -101,7 +102,8 @@
         scene.classList.toggle(
             "is-interactive",
             name !== null &&
-            (name !== "landscape" || LANDSCAPE_ENABLED)
+            (name !== "landscape" || LANDSCAPE_ENABLED) &&
+            (name !== "grove" || GROVE_ENABLED)
         );
     }
 
@@ -347,6 +349,10 @@ function detectElement(event) {
             return;
         }
 
+        if (name === "grove" && !GROVE_ENABLED) {
+            return;
+        }
+
         if (name) {
             window.location.href = elements[name].url;
         }
@@ -402,7 +408,7 @@ function detectElement(event) {
 
     const area = document.body.dataset.area;
 
-    if (!list || !area || area === "A") return;
+    if (!list || !area || area === "A" || area === "C") return;
 
 
     /* ====================================
@@ -479,9 +485,7 @@ function detectElement(event) {
 
     function classify(id) {
 
-        const match = id.match(
-            /^([NTPEGSM])\d{3}$/
-        );
+        const match = id.match(/^([NTPAEGSM])\d{3}$/);
 
         if (!match) return null;
 
@@ -491,10 +495,11 @@ function detectElement(event) {
             N: "A",
             T: "A",
             P: "A",
+            A: "C",
             E: "R",
-            G: "E",
-            S: "C",
-            M: "C"
+            G: "R",
+            S: "R",
+            M: "R"
         };
 
         return classification[type] || null;

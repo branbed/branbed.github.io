@@ -805,3 +805,61 @@ a {
     }
 
 }
+
+/* ========================================
+   BranBed — Bilingual Navigation
+   ======================================== */
+
+nav.navigation > a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 4px;
+    text-align: center;
+    align-self: flex-start;
+}
+
+nav.navigation > a > span.nav-en {
+    display: block;
+    line-height: 1.2;
+}
+
+nav.navigation > a > span.nav-ja {
+    display: block;
+    font-size: 0.65em;
+    font-weight: normal;
+    line-height: 1.2;
+    color: #818978;
+    letter-spacing: 0.05em;
+}
+
+/* ========================================
+   BranBed — Bilingual Page Heading
+   ======================================== */
+
+.page-heading h1 {
+    margin-bottom: 0;
+    line-height: 1.2;
+}
+
+.page-heading > p.heading-ja {
+    margin-top: 0.3em;
+    margin-bottom: 0;
+
+    font-size: 1.8cqw;
+    font-weight: normal;
+    font-style: normal;
+    line-height: 1.4;
+
+    color: #818978;
+    letter-spacing: 0.08em;
+}
+
+@media (max-width: 767px) {
+
+    .page-heading > p.heading-ja {
+        font-size: clamp(13px, 3.2vw, 18px);
+    }
+
+}
