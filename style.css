@@ -1,865 +1,241 @@
-
-/* ========================================
-   BranBed — Global Settings
-   ======================================== */
-
+@font-face{font-family:Space;src:url(fonts/SpaceGrotesk_700Bold.ttf);font-weight:700;font-display:swap}
+@font-face{font-family:DM;src:url(fonts/DMSans_400Regular.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:DM;src:url(fonts/DMSans_700Bold.ttf);font-weight:700;font-display:swap}
+@font-face{font-family:Mono;src:url(fonts/DMMono_400Regular.ttf);font-display:swap}
 :root {
-    --background: #FDF6F0;
-    --foreground: #535D47;
-
-    --font-serif:
-        Baskerville,
-        "Baskerville Old Face",
-        "Palatino Linotype",
-        Georgia,
-        "Yu Mincho",
-        serif;
-}
-
-* {
-    box-sizing: border-box;
-}
-
-html,
-body {
-    margin: 0;
-    padding: 0;
-    min-height: 100%;
-}
-
-body {
-    background-color: var(--background);
-    color: var(--foreground);
-    font-family: var(--font-serif);
-}
-
-body {
-    overflow: auto;
-}
-
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-
-/* ========================================
-   Home — Landscape and Image Layers
-   ======================================== */
-
-.home-scene,
-.index-scene {
-    position: relative;
-
-    /* Minimum display width */
-    --min-width: 1000px;
-
-    /* Original image aspect ratio */
-    --image-ratio: calc(1670 / 941);
-
-    /* Responsive scaling with minimum size */
-    width: max(
-        var(--min-width),
-        min(
-            100%,
-            calc(100dvh * var(--image-ratio))
-        )
-    );
-
-    margin-inline: auto;
-    overflow: hidden;
-}
-
-.landscape-group {
-    position: relative;
-    width: 100%;
-}
-
-.landscape-base {
-    display: block;
-    width: 100%;
-    height: auto;
-}
-
-.scene-layer {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    pointer-events: none;
-}
-
-.typography-layer {
-    z-index: 10;
-}
-
-
-/* ========================================
-   Navigation
-   ======================================== */
-
-.navigation {
-    position: absolute;
-    top: 5%;
-    right: 5%;
-    z-index: 20;
-
-    display: flex;
-    align-items: center;
-    gap: clamp(12px, 2vw, 32px);
-
-    font-size: clamp(14px, 1.15vw, 21px);
-}
-
-.navigation a {
-    padding-bottom: 4px;
-    border-bottom: 1px solid transparent;
-    transition: border-color 0.3s ease;
-}
-
-.navigation a:hover,
-.navigation a:focus-visible {
-    border-bottom-color: var(--foreground);
-}
-
-.navigation a.active {
-    border-bottom-color: var(--foreground);
-}
-
-/* ========================================
-   Home — Interactive Landscape
-   ======================================== */
-
-:root {
-    --landscape-scale: 1.04;
-    --motif-scale: 1.10;
-    --animation-duration: 0.4s;
-}
-
-/* Smooth transformation */
-
-.landscape-group,
-.landscape-group .scene-layer {
-    transition:
-        transform var(--animation-duration)
-        ease-in-out;
-
-    transform: scale(1);
-    transform-origin: center center;
-}
-
-/* Landscape */
-
-.landscape-group.is-highlighted {
-    transform: scale(var(--landscape-scale));
-}
-
-/* Individual motifs */
-
-.landscape-group .scene-layer.is-highlighted {
-    transform: scale(var(--motif-scale));
-}
-
-/* Navigation synchronization */
-
-.navigation a.is-highlighted {
-    border-bottom-color: var(--foreground);
-}
-
-/* Clickable landscape */
-
-.home-scene.is-interactive {
-    cursor: pointer;
-}
-
-/* Accessibility */
-
-@media (prefers-reduced-motion: reduce) {
-    .landscape-group,
-    .landscape-group .scene-layer {
-        transition: none;
-    }
-}
-
-/* ========================================
-   Index Pages — Page Artwork
-   ======================================== */
-
-.page-artwork {
-    display: block;
-    width: 100%;
-    height: auto;
-    pointer-events: none;
-}
-
-
-/* ========================================
-   Index Pages — Publication Index
-   ======================================== */
-
-.publication-index {
-    position: absolute;
-
-    top: 56%;
-    bottom: 6%;
-    left: 5%;
-    width: 43%;
-
-    z-index: 10;
-
-    padding: 12px 16px;
-
-    background-color: rgba(249, 241, 235, 0.65);
-
-    border: 1px solid #CDD0C5;
-
-    overflow-y: auto;
-    overflow-x: hidden;
-
-    font-size: clamp(13px, 1vw, 18px);
-
-    scrollbar-width: thin;
-    scrollbar-color: #B8BFAE transparent;
-}
-
-
-/* ========================================
-   Publication Rows
-   ======================================== */
-
-.publication-row {
-    display: grid;
-
-    grid-template-columns:
-        7em
-        4em
-        minmax(0, 1fr);
-
-    gap: 12px;
-
-    align-items: baseline;
-
-    width: 100%;
-
-    padding: 12px 0;
-
-    border-bottom: 1px solid #DDD8CE;
-
-    cursor: pointer;
-}
-
-.publication-date,
-.publication-id {
-    font-size: 0.85em;
-    color: #818978;
-}
-
-.publication-title {
-    overflow-wrap: anywhere;
-}
-
-.publication-row:hover .publication-title {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-}
-
-/* ========================================
-   Publication Preview
-   ======================================== */
-
-.publication-preview {
-    position: absolute;
-
-    top: 15%;
-    bottom: 6%;
-    left: 52%;
-    right: 5%;
-
-    z-index: 15;
-
-    padding: 28px;
-
-    background-color: rgba(253, 246, 240, 0.92);
-
-    border: 1px solid #CDD0C5;
-
-    overflow-y: auto;
-
-    scrollbar-width: thin;
-    scrollbar-color: #B8BFAE transparent;
-}
-
-.publication-preview[hidden] {
-    display: none;
-}
-
-.preview-close {
-    position: absolute;
-
-    top: 10px;
-    right: 14px;
-
-    padding: 0;
-
-    border: none;
-    background: none;
-
-    font-size: 24px;
-    color: var(--foreground);
-
-    cursor: pointer;
-}
-
-/* ========================================
-   Publication Index — Section Divider
-   ======================================== */
-
-.publication-section-start {
-    border-top: 1px solid #A9B09F;
-    margin-top: 12px;
-    padding-top: 18px;
-}
-
-.publication-row:last-child {
-    border-bottom: none;
-}
-
-/* ========================================
-   Publication Preview — Content
-   ======================================== */
-
-.preview-title {
-    margin: 12px 0 16px;
-    padding-right: 20px;
-
-    font-size: clamp(20px, 1.6vw, 30px);
-    font-weight: normal;
-    line-height: 1.6;
-}
-
-.preview-metadata {
-    margin-bottom: 24px;
-
-    font-size: 13px;
-    color: #818978;
-}
-
-.preview-frame {
-    display: block;
-
-    width: 100%;
-    height: 280px;
-
-    border: none;
-    margin-bottom: 24px;
-}
-
-.preview-read-more {
-    display: inline-block;
-
-    margin-top: 16px;
-    padding-bottom: 4px;
-
-    font-style: italic;
-    border-bottom: 1px solid #A9B09F;
-}
-
-.preview-read-more:hover {
-    border-bottom-color: var(--foreground);
-}
-
-
-/* Selected publication */
-
-.publication-row.is-selected .publication-title {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-}
-
-
-/* Mobile preview */
-
-@media (max-width: 767px) {
-    .publication-preview {
-        display: none;
-    }
-}
-
-/* ========================================
-   BranBed — Mobile Layout
-   ======================================== */
-
-@media (max-width: 767px) {
-
-    html,
-    body {
-        overflow-x: hidden;
-    }
-
-    /* Remove desktop minimum width */
-
-    .home-scene,
-    .index-scene {
-        width: 100%;
-        min-width: 0;
-        margin: 0;
-    }
-
-
-    /* ====================================
-       Mobile — Home
-       ==================================== */
-
-    .home-scene .typography-layer {
-        height: auto;
-    }
-
-    .home-scene .navigation {
-        position: relative;
-        top: auto;
-        right: auto;
-
-        justify-content: center;
-        flex-wrap: wrap;
-
-        padding: 24px 20px;
-        gap: 16px 22px;
-
-        font-size: 16px;
-    }
-
-    .landscape-group,
-    .landscape-group .scene-layer {
-        transform: none !important;
-    }
-
-
-    /* ====================================
-       Mobile — Index Pages
-       ==================================== */
-
-    .index-scene {
-        display: flex;
-        flex-direction: column;
-    }
-
-    .index-scene .navigation {
-        position: relative;
-        top: auto;
-        right: auto;
-
-        order: -1;
-
-        justify-content: center;
-        flex-wrap: wrap;
-
-        padding: 20px 16px;
-        gap: 12px 18px;
-
-        font-size: 14px;
-    }
-
-    /* Display the title and motif */
-
-    .page-artwork {
-        width: 200%;
-        max-width: none;
-
-        height: 60vw;
-
-        object-fit: cover;
-        object-position: left top;
-    }
-
-
-    /* ====================================
-       Mobile — Publication Index
-       ==================================== */
-
-    .publication-index {
-        position: relative;
-
-        top: auto;
-        bottom: auto;
-        left: auto;
-
-        width: auto;
-
-        margin: 12px 16px 32px;
-        padding: 8px 16px;
-
-        overflow: visible;
-
-        font-size: 15px;
-    }
-
-    .publication-row {
-        grid-template-columns: auto 1fr;
-        gap: 6px 12px;
-
-        padding: 14px 0;
-    }
-
-    .publication-title {
-        grid-column: 1 / -1;
-        line-height: 1.6;
-    }
-
-    .publication-date,
-    .publication-id {
-        font-size: 12px;
-    }
-
-    .publication-preview {
-        display: none;
-    }
-
-}
-
-/* ========================================
-   BranBed — Unified Page Typography
-   ======================================== */
-
-.home-scene,
-.index-scene {
-    container-type: inline-size;
-}
-
-.page-visual {
-    position: relative;
-    width: 100%;
-}
-
-.page-heading {
-    position: absolute;
-
-    top: 7%;
-    left: 6.5%;
-
-    z-index: 5;
-
-    color: var(--foreground);
-    font-family: var(--font-serif);
-
-    pointer-events: none;
-}
-
-.page-heading h1 {
-    margin: 0;
-
-    font-size: 4.8cqw;
-    font-weight: normal;
-    line-height: 1.1;
-}
-
-.page-heading p {
-    margin: 0.9cqw 0 0;
-
-    font-size: 2.1cqw;
-    font-style: italic;
-    font-weight: normal;
-    line-height: 1.3;
-}
-
-
-/* Mobile typography */
-
-@media (max-width: 767px) {
-
-    .page-heading {
-        top: 8vw;
-        left: 13%;
-    }
-
-    .page-heading h1 {
-        font-size: 9.6cqw;
-    }
-
-    .page-heading p {
-        margin-top: 1.8cqw;
-        font-size: 4.2cqw;
-    }
-
-}
-
-/* ========================================
-   Home — Typography
-   ======================================== */
-
-.home-scene .page-heading {
-    z-index: 10;
-}
-
-@media (max-width: 767px) {
-
-    .home-scene .page-heading {
-        top: 4cqw;
-        left: 6.5%;
-    }
-
-    .home-scene .page-heading h1 {
-        font-size: 6.5cqw;
-    }
-
-    .home-scene .page-heading p {
-        font-size: 2.8cqw;
-        margin-top: 1cqw;
-    }
-
-}
-
-/* ========================================
-   BranBed — Copyright
-   ======================================== */
-
-.site-footer {
-    position: absolute;
-    right: 5%;
-    bottom: 1.5%;
-
-    z-index: 20;
-
-    color: var(--foreground);
-    font-family: var(--font-serif);
-    font-size: clamp(11px, 0.85cqw, 14px);
-
-    text-align: right;
-    opacity: 0.75;
-}
-
-
-/* Mobile */
-
-@media (max-width: 767px) {
-
-    .site-footer {
-        position: relative;
-
-        right: auto;
-        bottom: auto;
-
-        margin: 16px 16px 20px;
-
-        font-size: 11px;
-    }
-
-}
-
-/* ========================================
-   BranBed — Continuous Publication Preview
-   ======================================== */
-
-.publication-preview {
-    overflow-y: auto;
-    overflow-x: hidden;
-    scrollbar-gutter: stable;
-}
-
-.preview-card {
-    padding: 0 0 24px;
-}
-
-.preview-card + .preview-card {
-    padding-top: 28px;
-    border-top: 1px solid #CDD0C5;
-}
-
-.preview-title {
-    margin: 0 0 12px;
-    padding-right: 0;
-}
-
-.preview-metadata {
-    margin: 0 0 20px;
-}
-
-.preview-frame {
-    display: block;
-    width: 100%;
-    height: 205px;
-    border: none;
-    margin-bottom: 4px;
-}
-
-.preview-image {
-    display: block;
-    width: 100%;
-    height: auto;
-    margin-bottom: 12px;
-}
-
-.preview-read-more {
-    display: block;
-    width: fit-content;
-    margin: 4px 0 0;
-    padding-bottom: 4px;
-    text-align: left;
-}
-
-#preview-content::after {
-    content: "";
-    display: block;
-    height: var(--preview-tail, 0px);
-}
-
-.preview-close {
-    display: none;
-}
-
-@media (max-width: 767px) {
-
-    .publication-preview {
-        display: none;
-    }
-
-}
-
-/* ========================================
-   BranBed — Profile and History
-   ======================================== */
-
-.profile-panel {
-    position: absolute;
-
-    top: 15%;
-    bottom: 6%;
-    left: 52%;
-    right: 5%;
-
-    z-index: 15;
-
-    padding: 28px;
-
-    background-color: rgba(253, 246, 240, 0.92);
-    border: 1px solid #CDD0C5;
-
-    overflow-y: auto;
-
-    scrollbar-width: thin;
-    scrollbar-color: #B8BFAE transparent;
-
-    font-family: var(--font-serif);
-    font-size: clamp(14px, 1.05cqw, 18px);
-    line-height: 1.9;
-}
-
-.profile-panel h2 {
-    margin: 0 0 8px;
-
-    font-size: clamp(20px, 1.6cqw, 30px);
-    font-weight: normal;
-}
-
-.profile-panel .author-name {
-    margin: 0 0 24px;
-    font-style: italic;
-}
-
-.profile-panel .history-heading {
-    margin-top: 40px;
-    padding-top: 24px;
-
-    border-top: 1px solid #CDD0C5;
-}
-
-.history-row {
-    display: grid;
-
-    grid-template-columns: 7em minmax(0, 1fr);
-    gap: 12px;
-
-    padding: 12px 0;
-}
-
-.history-row time {
-    color: #818978;
-}
-
-
-/* ========================================
-   Mobile — Profile and History
-   ======================================== */
-
-@media (max-width: 767px) {
-
-    .profile-panel {
-        position: relative;
-
-        top: auto;
-        bottom: auto;
-        left: auto;
-        right: auto;
-
-        margin: 12px 16px 32px;
-        padding: 24px;
-
-        overflow: visible;
-
-        font-size: 15px;
-    }
-
-    .profile-panel h2 {
-        font-size: 22px;
-    }
-
-}
-
-/* ========================================
-   BranBed — Bilingual Navigation
-   ======================================== */
-
-nav.navigation > a {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 4px;
-    text-align: center;
-    align-self: flex-start;
-}
-
-nav.navigation > a > span.nav-en {
-    display: block;
-    line-height: 1.2;
-}
-
-nav.navigation > a > span.nav-ja {
-    display: block;
-    font-size: 0.65em;
-    font-weight: normal;
-    line-height: 1.2;
-    color: #818978;
-    letter-spacing: 0.05em;
-}
-
-/* ========================================
-   BranBed — Bilingual Page Heading
-   ======================================== */
-
-.page-heading h1 {
-    margin-bottom: 0;
-    line-height: 1.2;
-}
-
-.page-heading > p.heading-ja {
-    margin-top: 0.3em;
-    margin-bottom: 0;
-
-    font-size: 1.8cqw;
-    font-weight: normal;
-    font-style: normal;
-    line-height: 1.4;
-
-    color: #818978;
-    letter-spacing: 0.08em;
-}
-
-@media (max-width: 767px) {
-
-    .page-heading > p.heading-ja {
-        font-size: clamp(13px, 3.2vw, 18px);
-    }
-
+  --paper:#FDF6F0; --ink:#535D47; --line:#58664D; --faint:#929A83; --stone:#C6CBBA;
+  --soil:#EDE9DE; --back:#DBDDCE; --surface:#FFFBF5; --dim:#A2AA94;
+  --accent:#9AAA83; --cut:#FFFCF6; --glow:#F5DEAF; --grid:rgba(83,93,71,.075);
+  --cross:#9EA78E; --silent:#747D68; --active:#506D3B; --sun:#D5A76F;
+  --margin:clamp(26px,3.9vw,80px); --v-margin:clamp(22px,4.3svh,58px);
+  --interior-nav-row:56px;
+  scroll-padding-top:calc(max(calc(var(--v-margin) - 5px),env(safe-area-inset-top,0px)) + 122px);
+}
+:root[data-theme=night] {
+  color-scheme:dark;
+  --paper:#20291F; --ink:#E5E9D7; --line:#B4C1A4; --faint:#71866A; --stone:#43543F;
+  --soil:#1B251C; --back:#2B3B2A; --surface:#2A3828; --dim:#708766;
+  --accent:#C5A879; --cut:#273526; --glow:#60563C; --grid:rgba(180,198,164,.072);
+  --cross:#81947D; --silent:#B2C0A5; --active:#D7BB85; --sun:#EEDAB2;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:DM,"Hiragino Sans","Yu Gothic Medium",Meiryo,sans-serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+button{color:inherit;font:inherit;cursor:pointer;padding:0;border:0;background:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+button:disabled{cursor:default;opacity:.35}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.base{width:100%;height:100vh;height:100svh;min-height:480px;isolation:isolate;position:relative;overflow:hidden}
+.base header,.base footer{position:absolute;display:flex;align-items:center;justify-content:space-between;left:var(--margin);right:var(--margin);z-index:2;pointer-events:none}
+.base header{position:fixed;top:max(calc(var(--v-margin) - 5px),env(safe-area-inset-top,0px))}
+.base footer{bottom:0;align-items:center;justify-content:flex-end}
+.brand-mark,.controls,#mode{display:flex;align-items:center}
+.brand-mark{min-width:44px;height:44px;gap:10px;width:max-content;justify-content:flex-start;justify-self:start;color:var(--ink);text-decoration:none;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.brand-mark svg{width:37px;height:37px;flex-shrink:0;display:block}
+.brand-name{font:700 1.25rem/1 Space,DM,sans-serif;letter-spacing:-.035em;white-space:nowrap}
+.brand-mark:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.controls{gap:22px;pointer-events:auto}
+
+.controls button{min-width:44px;min-height:44px;justify-content:center;transition:color .2s}
+#mode{margin:0 -10px}
+.controls svg{height:23px;width:23px}
+
+
+
+
+
+
+#mode[aria-pressed=false] .sun,#mode[aria-pressed=true] .moon{display:none}
+
+
+
+
+
+small{font:.875rem/1.4 Mono,monospace;letter-spacing:.02em}
+.base main,#scene,#scene>svg,.room-nav{position:absolute;inset:0;width:100%;height:100%}
+#scene{pointer-events:none}
+#scene>svg{display:block}
+.room-nav{pointer-events:none}
+.room-nav a{position:absolute;display:flex;justify-content:center;align-items:flex-end;pointer-events:auto;color:var(--ink);font:700 clamp(1.18rem,1.65vw,1.7rem)/1.15 Space,DM,sans-serif;letter-spacing:-.035em;text-decoration:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.room-nav span{display:flex;align-items:center;justify-content:center;min-height:42px;padding:4px 10px;white-space:nowrap;transition:color .22s,transform .25s}
+.room-nav .over span{color:var(--active);transform:translateY(-2px)}
+.room-nav a:focus-visible{outline:none}
+.room-nav a:focus-visible span{outline:2px solid var(--accent);outline-offset:3px}
+#scene .destination{transition:transform .35s cubic-bezier(.19,.75,.3,1);transform-box:fill-box;transform-origin:center bottom}
+#scene .focus .destination{transform:scale(1.045)}
+.outline{stroke:var(--line);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.thin{stroke-width:1.12}
+.detail{stroke-width:.87}
+.strong{stroke:var(--ink);stroke-width:2.15}
+.iron{fill:var(--stone)}
+.shade{fill:var(--back)}
+.ink{fill:var(--ink)}
+.paper{fill:var(--cut)}
+.orange{fill:var(--accent)}
+.on{stroke:var(--accent)}
+#scene .smoke{stroke-dasharray:19 22;animation:vapour 7s linear infinite}
+@keyframes vapour{to{stroke-dashoffset:-82}}
+#scene .signal{animation:signal 4.6s ease-in-out infinite}
+@keyframes signal{0%,81%,100%{opacity:0}89%{opacity:1}}
+#scene .mill-rotor{transform-box:fill-box;transform-origin:center;animation:mill-turn 24s linear infinite}
+@keyframes mill-turn{to{transform:rotate(360deg)}}
+.about-copy{margin:0;line-height:1.6;letter-spacing:.01em;word-break:auto-phrase;overflow-wrap:anywhere}
+.about-copy p{margin:0 0 1em}
+.about-copy p:last-child{margin-bottom:0}
+@media (hover:hover){.controls button:hover{color:var(--active)}}
+@media(max-width:650px),(max-aspect-ratio: 4/5){
+  :root{--margin:6vw;--v-margin:clamp(18px,3.85svh,40px)}
+  .brand-mark svg{width:30px;height:30px}
+  .controls{gap:14px}
+
+
+  .controls svg{width:20px;height:20px}
+
+  small{font-size:.8rem}
+
+
+}
+.mobile .room-nav a{font-size:clamp(1.04rem,4.4vw,1.4rem)}
+@media(max-width:355px){.controls{gap:10px}.mobile .room-nav a{font-size:.95rem}}
+@media(max-height:620px) and (orientation:landscape){:root{--v-margin:15px;--margin:24px}.brand-mark svg{width:29px;height:29px}.room-nav a{font-size:1.03rem}small{font-size:.76rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#scene .signal{opacity:0}}
+:root:not([data-theme=night]) .stars,[data-theme=night] .flock{display:none}
+.room-nav a:not([style]){visibility:hidden}
+@media(max-height:480px) and (orientation:landscape){
+  .base{min-height:340px}
+  :root{--v-margin:10px;--margin:20px}
+  .brand-mark svg{width:26px;height:26px}
+  .controls{gap:13px}
+
+
+}
+.room-list{display:flex;flex-direction:column;gap:12px}
+.room-item{padding:12px 0 15px;border-bottom:1px solid var(--stone);line-height:1.55}
+.room-item:first-child{border-top:1px solid var(--stone)}
+.room-item strong{display:block;font-size:var(--content-title-size);line-height:var(--content-title-leading);color:var(--ink);font-weight:700}
+.room-item small{font-family:DM,"Hiragino Sans","Yu Gothic",sans-serif;color:var(--silent);display:block;margin-top:8px;line-height:var(--content-text-leading);font-size:var(--content-text-size)}
+.room-item .category{font-family:Mono,monospace;font-size:var(--content-meta-size);color:var(--silent);margin-bottom:6px;display:block}
+@media(max-width:470px){.brand-mark svg{width:25px;height:25px}.controls{gap:8px}}
+
+
+
+/* Individual rooms are normal, shareable documents, not overlays. */
+.interior{
+  min-height:100vh;min-height:100svh;
+  background-image:linear-gradient(90deg,var(--grid) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px);
+  --page-grid-size:36px;
+  /* Match Journal's text scale and prevent Safari landscape text inflation.
+     Browser zoom and user-selected default font sizes still work. */
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;
+  --content-column:494px;
+  --content-title-size:1.05rem;--content-title-leading:1.45;
+  --content-text-size:.92rem;--content-text-leading:1.55;
+  --content-meta-size:.78rem;
+  /* The original phone portrait inset (11 + 12px) is now a single
+     shared gap at the beginning and end, regardless of orientation. */
+  --section-gap:23px;
+  --interior-header-inset:max(calc(var(--v-margin) - 5px),env(safe-area-inset-top,0px));
+  --interior-header-height:calc(var(--interior-header-inset) + 44px + 12px);
+  background-size:var(--page-grid-size) var(--page-grid-size);
+}
+.interior-shell{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+.interior-header{
+  position:sticky;top:0;z-index:5;flex-shrink:0;
+  margin:0;padding:var(--interior-header-inset) var(--margin) 12px;
+  background:var(--paper);
+  display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px 28px;
+}
+/* A separate sticky row stays visible at every desktop width. */
+.interior-nav{
+  position:sticky;top:var(--interior-header-height);z-index:5;
+  /* The desktop row uses the same three equal cells as the bottom row
+     at the 767px switch point; wider windows only add side whitespace. */
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;align-items:stretch;flex-shrink:0;
+  width:min(100%,767px);margin:0 auto;
+  background:var(--paper);border-top:1px solid var(--stone);border-bottom:1px solid var(--stone);
+}
+.interior-nav a{color:var(--silent);height:var(--interior-nav-row);min-width:0;display:flex;align-items:center;justify-content:center;text-decoration:none;font:700 1rem/1 Space,DM,sans-serif;letter-spacing:-.025em;padding:0;border-bottom:2px solid transparent}
+.interior-nav a[aria-current=page]{color:var(--ink);border-color:var(--ink)}
+.interior-nav a:hover{color:var(--active)}
+.interior-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
+.interior-main,.journal-main{margin:var(--section-gap) auto;flex:0 0 auto;min-width:0}
+.interior-main,.journal-main{width:min(calc(100% - 2 * var(--margin)),var(--content-column))}
+.interior-main .room-item:first-child{border-top:0;padding-top:0}
+.interior-main .room-item:last-child{border-bottom:0;padding-bottom:0}
+.craft-empty{margin:0;text-align:center;font-size:1rem;line-height:1.6}
+.room-list:has(.room-item) + .craft-empty{display:none}
+.interior-main .about-copy{font-size:1rem}
+.base footer,.interior-footer{border-top:1px solid var(--stone);padding:22px 0 max(22px,env(safe-area-inset-bottom,0px))}
+.interior-footer{display:flex;align-items:center;justify-content:flex-end;gap:16px;margin:0 var(--margin);flex-shrink:0}
+.fallback-nav{padding:20px;display:flex;justify-content:center;gap:20px}
+.fallback-nav a{color:inherit}
+@media(max-width:470px){
+  .interior-header{gap:10px 12px}
+}
+
+/* Journal: note previews without a separate index or page heading. */
+.journal-status{color:var(--silent);margin:12px 6px;font-size:.95rem;line-height:1.7}
+.journal-previews{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}
+.publication-card{min-width:0;position:relative;border-bottom:1px solid var(--stone)}
+.publication-card:last-child{border-bottom:0}
+.read-note{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-size:.96rem;text-decoration:underline;text-underline-offset:5px}
+.read-note:hover{color:var(--active)}
+.read-note:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* The home links remain below the motifs. Only interior pages have a fixed phone navigation. */
+@media (max-width:767px), (max-width:950px) and (orientation:landscape) and (pointer:coarse) {
+  :root{
+    --mobile-nav-height:calc(var(--interior-nav-row) + 1px + env(safe-area-inset-bottom, 0px));
+    scroll-padding-bottom:var(--mobile-nav-height);
+    scroll-padding-top:calc(max(calc(var(--v-margin) - 5px),env(safe-area-inset-top,0px)) + 56px);
+  }
+  .base{height:100dvh}
+  .interior-header{padding-bottom:0}
+  .interior-nav{
+    position:fixed;
+    inset:auto 0 0;
+    z-index:10;
+    margin:0;
+    width:100%;
+    height:auto;
+    border-bottom:0;
+    padding-left:env(safe-area-inset-left, 0px);
+    padding-right:env(safe-area-inset-right, 0px);
+    padding-bottom:env(safe-area-inset-bottom, 0px);
+    pointer-events:auto;
+  }
+  .interior{padding-bottom:var(--mobile-nav-height)}
+  .interior-shell{
+    min-height:calc(100svh - var(--mobile-nav-height));
+    min-height:calc(100dvh - var(--mobile-nav-height));
+  }
+  .interior-footer{padding-bottom:22px}
+}
+
+/* Locale is a compact, shared control alongside the theme. */
+.language-switch{display:flex;align-items:center;gap:0;color:var(--faint)}
+.language-switch button{display:inline-flex;align-items:center;font:700 .86rem/1 Space,DM,sans-serif;min-width:38px;min-height:44px;color:var(--silent)}
+.language-switch button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.language-switch span{font:.78rem/1 Mono,monospace}
+
+/* The preview card is an ordinary link to note, never a copy of the article. */
+.preview-link{
+  color:var(--ink);text-decoration:none;
+  padding:12px 0 15px;display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:14px;align-items:start;
+  min-height:128px;min-width:0;transition:color .18s;
+}
+.publication-card:first-child .preview-link{padding-top:0}
+.publication-card:last-child .preview-link{padding-bottom:0;min-height:0}
+.preview-link.without-image{grid-template-columns:minmax(0,1fr)}
+.preview-link:hover .preview-title{color:var(--active)}
+.preview-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.preview-text{display:flex;flex-direction:column;gap:8px;min-width:0}
+.preview-title{font:700 var(--content-title-size)/var(--content-title-leading) DM,"Hiragino Sans","Yu Gothic",sans-serif;margin:0;overflow-wrap:anywhere}
+.preview-excerpt{font-size:var(--content-text-size);line-height:var(--content-text-leading);color:var(--silent);margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.preview-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 11px;line-height:1.4}
+.preview-date,.preview-availability{font:var(--content-meta-size)/1.4 Mono,monospace;color:var(--silent)}
+.preview-availability{color:var(--ink);font-family:DM,sans-serif}
+.preview-image{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+@media(max-width:470px){
+  .language-switch button{min-width:33px;font-size:.82rem}
+  .preview-link{grid-template-columns:minmax(0,1fr) 92px;gap:10px}
 }
