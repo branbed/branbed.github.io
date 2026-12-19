@@ -53,15 +53,21 @@
       status.textContent=t('記事を読み込んでいます。','Loading articles.');
       return;
     }
+    if(!entries.length){
+      previews.replaceChildren();
+      status.hidden=false;
+      status.textContent=t('公開記事はまだありません。','No articles yet.');
+      return;
+    }
     const frag=document.createDocumentFragment();
     const en=isEN();
     for(const entry of entries){
-      const candidate=cache[entry.id];
+      const candidate=cache[entry.url];
       const saved=candidate?.url===entry.url?candidate:null;
       const translated=en&&saved?.english==='available'&&typeof saved.en?.title==='string'&&saved.en.title.length>0;
       const data=translated?saved.en:saved?.ja;
       const card=make('article','publication-card');
-      card.id='preview-'+entry.id;
+      card.id='preview-'+new URL(entry.url).pathname.split('/').pop();
       const link=make('a','preview-link');
       const target=new URL(entry.url);
       if(translated)target.searchParams.set('hl','en');
@@ -101,14 +107,17 @@
   Promise.all([fetch('/publication.csv').then(r=>{if(!r.ok)throw Error('publication');return r.text()}),cacheRequest])
     .then(([csv,derived])=>{
       const [header,...data]=parseCSV(csv);
-      if(!header||header.join(',')!=='Date,ID,Title,URL')throw Error('unexpected publication format');
-      entries=data.map(([date,id,title,url])=>{
+      if(!header||header.join(',')!=='Date,Title,URL')throw Error('unexpected publication format');
+      const seen=new Set();
+      entries=data.map(row=>{
+        if(row.length!==3)throw Error('invalid row');
+        const [date,title,url]=row;
         const u=new URL(url);
-        if(u.protocol!=='https:'||u.hostname!=='note.com'||!/^\/branbed\/n\/n[0-9a-f]+$/.test(u.pathname)||!/^[A-Z][0-9]+$/.test(id))throw Error('invalid article');
-        return {date,id,title,url:u.href};
+        if(u.protocol!=='https:'||u.hostname!=='note.com'||!/^\/branbed\/n\/n[0-9a-f]+$/.test(u.pathname)||u.search||u.hash||u.href!==url||!title.trim()||!/^\d{4}-\d{2}-\d{2}$/.test(date)||seen.has(url))throw Error('invalid article');
+        seen.add(url);
+        return {date,title,url:u.href};
       }).sort((a,b)=>b.date.localeCompare(a.date));
-      if(!entries.length)throw Error('empty publication');
-      cache=derived?.version===1&&derived.articles&&typeof derived.articles==='object'?derived.articles:{};
+      cache=derived?.version===2&&derived.articles&&typeof derived.articles==='object'?derived.articles:{};
       render();
     }).catch(()=>{failed=true;render()});
 })();

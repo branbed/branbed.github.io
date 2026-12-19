@@ -3,7 +3,7 @@
 
 Run after editing publication.csv or when refreshing automatic translations.
 No article body, login, private API, external translation, or copied article is used.
-On retrieval failures, retain last known metadata and report a non-zero exit status.
+On retrieval failures, retain last known metadata and exit 2. Other errors fail the run.
 """
 from __future__ import annotations
 import argparse
@@ -11,6 +11,7 @@ import csv
 import json
 import re
 import time
+from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -57,9 +58,9 @@ def image_url(value: str | None):
     return value if u.scheme == "https" and u.netloc == "assets.st-note.com" else None
 
 
-def excerpt(value: str, lang: str, article_id: str) -> str:
+def excerpt(value: str, lang: str) -> str:
     text = " ".join(value.split())
-    if not text or text == article_id:
+    if not text or re.fullmatch(r"[A-Z][0-9]+", text):
         return ""
     if lang == "en":
         text = re.sub(r"([.!?])(?=[A-Z])", r"\1 ", text)
@@ -75,7 +76,7 @@ def excerpt(value: str, lang: str, article_id: str) -> str:
     return cut.rstrip() + "…"
 
 
-def metadata(html: str, article_id: str) -> tuple[str, dict]:
+def metadata(html: str) -> tuple[str, dict]:
     parser = OpenGraph()
     parser.feed(html)
     title = parser.meta.get("og:title", "").strip()
@@ -87,13 +88,13 @@ def metadata(html: str, article_id: str) -> tuple[str, dict]:
     lang = "en" if parser.lang.startswith("en") else "ja"
     result = {
         "title": title,
-        "excerpt": excerpt(parser.meta.get("og:description", ""), lang, article_id),
+        "excerpt": excerpt(parser.meta.get("og:description", ""), lang),
         "image": image_url(parser.meta.get("og:image")),
     }
     return lang, result
 
 
-def fetch(url: str, article_id: str) -> tuple[str, dict]:
+def fetch(url: str) -> tuple[str, dict]:
     request = Request(url, headers={"User-Agent": UA, "Accept": "text/html"})
     with urlopen(request, timeout=20) as response:
         final = urlparse(response.geturl())
@@ -107,23 +108,27 @@ def fetch(url: str, article_id: str) -> tuple[str, dict]:
         if len(html_bytes) > 8_000_000:
             raise ValueError("Response too large")
         html = html_bytes.decode(response.headers.get_content_charset() or "utf-8")
-    return metadata(html, article_id)
+    return metadata(html)
 
 
 def load_rows():
     with CSV.open(encoding="utf-8-sig", newline="") as handle:
         reader = csv.DictReader(handle)
-        if reader.fieldnames != ["Date", "ID", "Title", "URL"]:
+        if reader.fieldnames != ["Date", "Title", "URL"]:
             raise ValueError("Unexpected publication.csv schema")
         rows = list(reader)
     seen = set()
     for row in rows:
-        if not re.fullmatch(r"[A-Z][0-9]+", row["ID"]) or row["ID"] in seen:
-            raise ValueError("Invalid or duplicate article ID")
-        if not row["Title"]:
+        if None in row or any(v is None for v in row.values()):
+            raise ValueError("Invalid publication row")
+        if not row["Title"].strip():
             raise ValueError("Missing index title")
-        source_url(row["URL"])
-        seen.add(row["ID"])
+        if date.fromisoformat(row["Date"]).isoformat() != row["Date"]:
+            raise ValueError("Expected YYYY-MM-DD date")
+        url = source_url(row["URL"])
+        if url in seen:
+            raise ValueError(f"Duplicate article URL: {url}")
+        seen.add(url)
     return rows
 
 
@@ -131,26 +136,28 @@ def load_cache():
     if not CACHE.exists():
         return {}
     data = json.loads(CACHE.read_text(encoding="utf-8"))
-    if data.get("version") != 1 or data.get("source") != "note" or not isinstance(data.get("articles"), dict):
+    if data.get("version") != 2 or data.get("source") != "note" or not isinstance(data.get("articles"), dict):
         raise ValueError("Unexpected previews.json format")
     return data["articles"]
 
 
 def check(rows, cached):
+    if set(cached) != {r["URL"] for r in rows}:
+        raise ValueError("Cache URLs do not match publication.csv")
     for row in rows:
-        item = cached.get(row["ID"])
+        item = cached.get(row["URL"])
         if not item or item.get("url") != row["URL"] or not item.get("ja", {}).get("title"):
-            raise ValueError(f"Missing Japanese preview for {row['ID']}")
+            raise ValueError(f"Missing Japanese preview for {row['URL']}")
         mode = item.get("english")
         if mode not in {"available", "unavailable", "unverified"}:
-            raise ValueError(f"Invalid translation status for {row['ID']}")
+            raise ValueError(f"Invalid translation status for {row['URL']}")
         if mode == "available" and not (item.get("en") or {}).get("title"):
-            raise ValueError(f"Missing English title for {row['ID']}")
+            raise ValueError(f"Missing English title for {row['URL']}")
         for lang in ("ja", "en"):
             view = item.get(lang)
             if view and view.get("image") and not image_url(view["image"]):
-                raise ValueError(f"Invalid image URL for {row['ID']}")
-    print(f"Checked {len(rows)} entries; {sum(cached[r['ID']]['english']=='available' for r in rows)} English previews.")
+                raise ValueError(f"Invalid image URL for {row['URL']}")
+    print(f"Checked {len(rows)} entries; {sum(cached[r['URL']]['english']=='available' for r in rows)} English previews.")
 
 
 def refresh(rows, previous):
@@ -159,7 +166,7 @@ def refresh(rows, previous):
     # Only the curated list is fetched; leave unavailable translations unmodified until
     # there is a positive response and keep older translations on temporary failures.
     for row in rows:
-        key, url = row["ID"], row["URL"]
+        key = url = row["URL"]
         old = previous.get(key, {})
         old = old if old.get("url") == url else {}
         item = {
@@ -170,7 +177,7 @@ def refresh(rows, previous):
         }
         jp_verified = False
         try:
-            lang, jp = fetch(url, key)
+            lang, jp = fetch(url)
             if lang != "ja":
                 raise ValueError("Original page is not Japanese")
             item["ja"] = jp
@@ -180,7 +187,7 @@ def refresh(rows, previous):
             problems += 1
         time.sleep(.5)
         try:
-            lang, en = fetch(url + "?hl=en", key)
+            lang, en = fetch(url + "?hl=en")
             if lang == "en":
                 # Reject a page that merely localized its UI while keeping Japanese
                 # article metadata unchanged (the known source titles are Japanese).
@@ -201,7 +208,7 @@ def refresh(rows, previous):
         time.sleep(.5)
     check(rows, result)
     tmp = CACHE.with_suffix(".json.tmp")
-    tmp.write_text(json.dumps({"version": 1, "source": "note", "articles": result}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp.write_text(json.dumps({"version": 2, "source": "note", "articles": result}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     tmp.replace(CACHE)
     return problems
 
@@ -214,4 +221,4 @@ if __name__ == "__main__":
     if args.check:
         check(rows, cached)
     else:
-        raise SystemExit(1 if refresh(rows, cached) else 0)
+        raise SystemExit(2 if refresh(rows, cached) else 0)
