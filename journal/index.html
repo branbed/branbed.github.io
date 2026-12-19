@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FDF6F0">
+  <title>Journal — BranBed</title>
+  <meta name="description" content="日々の暮らしの中で、気づいたこと、考えたこと。" data-en-content="Observations and reflections from everyday life.">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/SpaceGrotesk_700Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/language.js"></script>
+  <script defer src="/main.js"></script>
+  <script defer src="/journal/journal.js"></script>
+</head>
+<body class="interior journal-page">
+  <div class="interior-shell">
+    <header class="interior-header">
+      <a class="brand-mark" href="/" aria-label="BranBed トップページ" data-en-label="BranBed home">
+        <svg viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round">
+          <path d="m2 10 16-8 16 8v15l-16 8-16-8zM2 10l16 8 16-8M2 17.5l16 8 16-8M18 18v15"/>
+          <path fill="var(--accent)" stroke="none" d="m11 10 7-3.5 7 3.5-7 3.5z"/>
+        </svg>
+        <span class="brand-name">BranBed</span>
+      </a>
+      <div class="controls">
+        <div id="language-switch" class="language-switch" role="group" aria-label="表示言語">
+          <button type="button" data-language="ja" aria-pressed="true" lang="ja">JP</button><span aria-hidden="true">/</span><button type="button" data-language="en" aria-pressed="false" lang="en">EN</button>
+        </div>
+        <button id="mode" aria-label="夜の表示" aria-pressed="false" title="夜の表示">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+            <path class="moon" d="M21.3 14a9.5 9.5 0 0 1-11.4-11.4A9.5 9.5 0 1 0 21.3 14z"/>
+            <g class="sun"><circle cx="12" cy="12" r="4.6"/><path d="M12 1v2.5m0 17V23M1 12h2.5m17 0H23M4.2 4.2 6 6m12 12 1.8 1.8M4.2 19.8 6 18M18 6l1.8-1.8"/></g>
+          </svg>
+        </button>
+      </div>
+    </header>
+    <nav class="interior-nav" aria-label="BranBedのナビゲーション" data-en-label="BranBed navigation">
+        <a href="/journal/" aria-current="page">Journal</a>
+        <a href="/craft/">Craft</a>
+        <a href="/about/">About</a>
+    </nav>
+    <main class="journal-main" aria-label="Journal">
+      <p class="journal-status" id="publication-status" role="status">記事を読み込んでいます。</p>
+      <section class="journal-previews" id="publication-preview" aria-label="noteの記事プレビュー" data-en-label="Article previews from note"></section>
+      <noscript><p class="journal-status"><a href="https://note.com/branbed">note</a>で記事をご覧ください。</p></noscript>
+    </main>
+    <footer class="interior-footer">
+      <small>© 2026 BranBed</small>
+    </footer>
+  </div>
+</body>
+</html>

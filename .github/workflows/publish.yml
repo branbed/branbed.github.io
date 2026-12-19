@@ -1,0 +1,83 @@
+name: Refresh Journal and publish BranBed
+
+on:
+  push:
+    branches: [main, site-migration]
+  schedule:
+    - cron: '17 19 * * *' # 04:17 JST, daily
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: branbed-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/site-migration'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.ref }}
+      - name: Refresh public note previews
+        shell: bash
+        run: |
+          rc=0
+          python3 scripts/refresh-previews.py || rc=$?
+          if [ "$rc" -eq 2 ]; then
+            echo "::warning::Some note metadata could not be refreshed. Previous previews or CSV titles retained."
+          elif [ "$rc" -ne 0 ]; then
+            exit "$rc"
+          fi
+          python3 scripts/refresh-previews.py --check
+      - name: Check JavaScript
+        run: |
+          for file in *.js journal/*.js; do
+            node --check "$file"
+          done
+      - name: Persist generated cache on main
+        if: github.ref == 'refs/heads/main'
+        shell: bash
+        run: |
+          git fetch origin main
+          test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)"
+          if git diff --quiet -- journal/previews.json; then
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add journal/previews.json
+          git commit -m 'Refresh note preview metadata'
+          git push origin HEAD:main
+      - name: Prepare static site
+        run: |
+          mkdir -p _site
+          cp -a index.html publication.csv style.css drawing.js language.js main.js apple-touch-icon.png CNAME .nojekyll _site/
+          cp -a journal craft about assets fonts _site/
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
