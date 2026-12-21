@@ -3,6 +3,7 @@
 @font-face{font-family:DM;src:url(fonts/DMSans_700Bold.ttf);font-weight:700;font-display:swap}
 @font-face{font-family:Mono;src:url(fonts/DMMono_400Regular.ttf);font-display:swap}
 :root {
+  color-scheme:light;
   --paper:#FDF6F0; --ink:#535D47; --line:#58664D; --faint:#929A83; --stone:#C6CBBA;
   --soil:#EDE9DE; --back:#DBDDCE; --surface:#FFFBF5; --dim:#A2AA94;
   --accent:#9AAA83; --cut:#FFFCF6; --glow:#F5DEAF; --grid:rgba(83,93,71,.075);
@@ -10,13 +11,6 @@
   --margin:clamp(26px,3.9vw,80px); --v-margin:clamp(22px,4.3svh,58px);
   --interior-nav-row:56px;
   scroll-padding-top:calc(max(calc(var(--v-margin) - 5px),env(safe-area-inset-top,0px)) + 122px);
-}
-:root[data-theme=night] {
-  color-scheme:dark;
-  --paper:#20291F; --ink:#E5E9D7; --line:#B4C1A4; --faint:#71866A; --stone:#43543F;
-  --soil:#1B251C; --back:#2B3B2A; --surface:#2A3828; --dim:#708766;
-  --accent:#C5A879; --cut:#273526; --glow:#60563C; --grid:rgba(180,198,164,.072);
-  --cross:#81947D; --silent:#B2C0A5; --active:#D7BB85; --sun:#EEDAB2;
 }
 *{box-sizing:border-box}
 body{margin:0;font-family:DM,"Hiragino Sans","Yu Gothic Medium",Meiryo,sans-serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
@@ -28,27 +22,14 @@ button:disabled{cursor:default;opacity:.35}
 .base header,.base footer{position:absolute;display:flex;align-items:center;justify-content:space-between;left:var(--margin);right:var(--margin);z-index:2;pointer-events:none}
 .base header{position:fixed;top:max(calc(var(--v-margin) - 5px),env(safe-area-inset-top,0px))}
 .base footer{bottom:0;align-items:center;justify-content:flex-end}
-.brand-mark,.controls,#mode{display:flex;align-items:center}
+.brand-mark,.controls{display:flex;align-items:center}
 .brand-mark{min-width:44px;height:44px;gap:10px;width:max-content;justify-content:flex-start;justify-self:start;color:var(--ink);text-decoration:none;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .brand-mark svg{width:37px;height:37px;flex-shrink:0;display:block}
 .brand-name{font:700 1.25rem/1 Space,DM,sans-serif;letter-spacing:-.035em;white-space:nowrap}
 .brand-mark:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-.controls{gap:22px;pointer-events:auto}
+.controls{pointer-events:auto}
 
 .controls button{min-width:44px;min-height:44px;justify-content:center;transition:color .2s}
-#mode{margin:0 -10px}
-.controls svg{height:23px;width:23px}
-
-
-
-
-
-
-#mode[aria-pressed=false] .sun,#mode[aria-pressed=true] .moon{display:none}
-
-
-
-
 
 small{font:.875rem/1.4 Mono,monospace;letter-spacing:.02em}
 .base main,#scene,#scene>svg,.room-nav{position:absolute;inset:0;width:100%;height:100%}
@@ -85,27 +66,19 @@ small{font:.875rem/1.4 Mono,monospace;letter-spacing:.02em}
 @media(max-width:650px),(max-aspect-ratio: 4/5){
   :root{--margin:6vw;--v-margin:clamp(18px,3.85svh,40px)}
   .brand-mark svg{width:30px;height:30px}
-  .controls{gap:14px}
-
-
-  .controls svg{width:20px;height:20px}
 
   small{font-size:.8rem}
 
-
 }
 .mobile .room-nav a{font-size:clamp(1.04rem,4.4vw,1.4rem)}
-@media(max-width:355px){.controls{gap:10px}.mobile .room-nav a{font-size:.95rem}}
+@media(max-width:355px){.mobile .room-nav a{font-size:.95rem}}
 @media(max-height:620px) and (orientation:landscape){:root{--v-margin:15px;--margin:24px}.brand-mark svg{width:29px;height:29px}.room-nav a{font-size:1.03rem}small{font-size:.76rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#scene .signal{opacity:0}}
-:root:not([data-theme=night]) .stars,[data-theme=night] .flock{display:none}
 .room-nav a:not([style]){visibility:hidden}
 @media(max-height:480px) and (orientation:landscape){
   .base{min-height:340px}
   :root{--v-margin:10px;--margin:20px}
   .brand-mark svg{width:26px;height:26px}
-  .controls{gap:13px}
-
 
 }
 .room-list{display:flex;flex-direction:column;gap:12px}
@@ -114,9 +87,7 @@ small{font:.875rem/1.4 Mono,monospace;letter-spacing:.02em}
 .room-item strong{display:block;font-size:var(--content-title-size);line-height:var(--content-title-leading);color:var(--ink);font-weight:700}
 .room-item small{font-family:DM,"Hiragino Sans","Yu Gothic",sans-serif;color:var(--silent);display:block;margin-top:8px;line-height:var(--content-text-leading);font-size:var(--content-text-size)}
 .room-item .category{font-family:Mono,monospace;font-size:var(--content-meta-size);color:var(--silent);margin-bottom:6px;display:block}
-@media(max-width:470px){.brand-mark svg{width:25px;height:25px}.controls{gap:8px}}
-
-
+@media(max-width:470px){.brand-mark svg{width:25px;height:25px}}
 
 /* Individual rooms are normal, shareable documents, not overlays. */
 .interior{
@@ -211,7 +182,7 @@ small{font:.875rem/1.4 Mono,monospace;letter-spacing:.02em}
   .interior-footer{padding-bottom:22px}
 }
 
-/* Locale is a compact, shared control alongside the theme. */
+/* Locale is a compact, shared control for every page. */
 .language-switch{display:flex;align-items:center;gap:0;color:var(--faint)}
 .language-switch button{display:inline-flex;align-items:center;font:700 .86rem/1 Space,DM,sans-serif;min-width:38px;min-height:44px;color:var(--silent)}
 .language-switch button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:4px}

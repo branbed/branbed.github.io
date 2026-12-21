@@ -1,7 +1,6 @@
 const base = document.querySelector('#base');
 const scene = document.querySelector('#scene');
 const doors = [...document.querySelectorAll('[data-room]')];
-const theme = document.querySelector('#mode');
 if(base && scene){
 let lastSize = '';
 let active = '';
@@ -48,21 +47,3 @@ doors.forEach((b,i)=>{
 });
 
 }
-
-function setTheme(night) {
-  document.documentElement.dataset.theme=night?'night':'day';
-  theme.setAttribute('aria-pressed',String(night));
-  const en=window.branbedLanguage?.get()==='en';
-  const title=night?(en?'Light mode':'昼の表示'):(en?'Dark mode':'夜の表示');
-  theme.title=title;
-  theme.setAttribute('aria-label',title);
-  document.querySelector('meta[name=theme-color]').content=night?'#20291F':'#FDF6F0';
-}
-try{setTheme(localStorage.getItem('branbed-section-theme')==='night')}catch{setTheme(false)}
-theme.addEventListener('click',()=>{
-  const night=theme.getAttribute('aria-pressed')!=='true';
-  setTheme(night);
-  try{localStorage.setItem('branbed-section-theme',night?'night':'day')}catch{}
-});
-
-window.addEventListener('branbed-language-change',()=>setTheme(theme.getAttribute('aria-pressed')==='true'));
