@@ -249,7 +249,7 @@ const sectionDrawing = (() => {
         <circle cx="${N(sunX)}" cy="${N(skyY+15)}" r="${m?23:28}" fill="var(--sun)"/>
         <path d="M${N(sunX-47)} ${N(skyY+28)}h94m-67 6h42" stroke="var(--paper)" stroke-width="1.8"/>
       </g>
-      <g class="flock" opacity=".8">${use('bird',-96,skyY+22,.62)}${use('bird',-65,skyY+7,.43)}${use('bird',-42,skyY+28,.51)}</g>
+      <g opacity=".8">${use('bird',-96,skyY+22,.62)}${use('bird',-65,skyY+7,.43)}${use('bird',-42,skyY+28,.51)}</g>
       <path d="M${-w} 0H${w}" stroke="var(--line)" stroke-width="1.7" stroke-linecap="round"/>
       <g stroke="var(--line)" stroke-width="1" stroke-linecap="round">${path(tufts,'','fill="none"')}</g>
       ${brush}
@@ -279,12 +279,10 @@ const sectionDrawing = (() => {
     const center=width/scale/2;
     const defs=definitions(m?45:36);
     const background=landscape(w,m,ground,rooms);
-    const stars=loop(m?36:75,()=>circle(rand(-w,w),rand(-ground,-200),rand(.55,1.35),'','fill="var(--sun)" opacity="'+N(rand(.25,.85))+'"'));
     const motifs=rooms.map(r=>`<g id="part-${r.name}">${at(r.mx,0,`<g class="destination">${r.render()}</g>`,r.size)}</g>`).join('');
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${-center} ${-ground} ${center*2} ${h}" width="${width}" height="${height}" focusable="false">
       ${defs}
       <rect x="${-w}" y="${-ground}" width="${2*w}" height="${h}" fill="url(#grid)"/>
-      <g class="stars">${stars}</g>
       ${background}
       ${motifs}
     </svg>`;
