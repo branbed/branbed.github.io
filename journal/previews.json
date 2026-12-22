@@ -213,8 +213,12 @@
         "excerpt": "風が吹くのは、気圧に差があるからだ。 川が流れるのは、高さに差があるからだ。 熱が伝わるのも、温度に差があるからだ。 均一ではないから、そこに動きが生まれる。",
         "image": "https://assets.st-note.com/production/uploads/images/353444025/rectangle_large_type_2_dd47dd2e490a78562c51a95bcfdae180.png?fit=bounds&quality=85&width=1280"
       },
-      "en": null,
-      "english": "unavailable"
+      "en": {
+        "title": "Is being out of sync with others a bad thing?",
+        "excerpt": "The wind blows because there is a difference in air pressure. Rivers flow because there is a difference in elevation.",
+        "image": "https://assets.st-note.com/production/uploads/images/353444025/rectangle_large_type_2_dd47dd2e490a78562c51a95bcfdae180.png?fit=bounds&quality=85&width=1280"
+      },
+      "english": "available"
     }
   }
 }
