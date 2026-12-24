@@ -227,8 +227,12 @@
         "excerpt": "以前、MacBookを持ってカフェに行くことがあった。 コーヒーを飲みながら文章を書いたり、調べものをしたりする。Macの洗練されたデザインも相まって、少し気分が良かった。",
         "image": "https://assets.st-note.com/production/uploads/images/355133530/rectangle_large_type_2_e1cf58e8177493911c4ff98f705279ab.png?fit=bounds&quality=85&width=1280"
       },
-      "en": null,
-      "english": "unavailable"
+      "en": {
+        "title": "Christmas Spent with a Mac",
+        "excerpt": "I used to take my MacBook to cafes sometimes. I would write or look things up while drinking coffee.",
+        "image": "https://assets.st-note.com/production/uploads/images/355133530/rectangle_large_type_2_e1cf58e8177493911c4ff98f705279ab.png?fit=bounds&quality=85&width=1280"
+      },
+      "english": "available"
     }
   }
 }
